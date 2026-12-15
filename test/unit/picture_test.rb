@@ -1,10 +1,14 @@
-require File.dirname(__FILE__) + '/../test_helper'
+require_relative '../test_helper'
 
 class PictureTest < ActiveSupport::TestCase
-  fixtures :pictures
+  fixtures :users
 
-  # Replace this with your real tests.
-  def test_truth
-    assert true
+  setup do
+    GemavatarTestHelper.load_fixtures(:pictures)
+  end
+
+  def test_old_picture
+    Setting.plugin_redmine_gemavatar = { 'refresh_days' => '2' }
+    assert Picture.find(1).old?
   end
 end

@@ -1,5 +1,11 @@
-# Load the normal Rails helper
-require File.expand_path(File.dirname(__FILE__) + '/../../../../test/test_helper')
+# Load the normal Redmine test helper
+require File.expand_path('../../../../test/test_helper', __dir__)
 
-# Ensure that we are using the temporary fixture path
-Engines::Testing.set_fixture_path
+# Load the plugin's own fixtures (Redmine core only loads test/fixtures of the core)
+module GemavatarTestHelper
+  PLUGIN_FIXTURE_PATH = File.expand_path('fixtures', __dir__)
+
+  def self.load_fixtures(*names)
+    ActiveRecord::FixtureSet.create_fixtures(PLUGIN_FIXTURE_PATH, names.map(&:to_s))
+  end
+end
